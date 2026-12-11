@@ -1,9 +1,7 @@
 import pytest
 from selenium import webdriver
-
 from data import UserData
 from pages.login_page import LoginPage
-
 
 @pytest.fixture(params=['chrome', 'firefox'])
 def driver(request):
@@ -15,7 +13,6 @@ def driver(request):
     browser.maximize_window()
     yield browser
     browser.quit()
-
 
 @pytest.fixture
 def auth_driver(driver):
