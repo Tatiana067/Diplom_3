@@ -53,7 +53,9 @@ class MainPage(BasePage):
 
     @allure.step('Закрыть всплывающее окно крестиком')
     def close_modal(self):
-        self._click(MainPageLocators.CLOSE_MODAL_BUTTON)
+        close_button = self._wait_visible(MainPageLocators.CLOSE_MODAL_BUTTON)
+        self._driver.execute_script("arguments[0].click();", close_button)
         WebDriverWait(self._driver, TIMEOUT).until(
             EC.invisibility_of_element_located(MainPageLocators.MODAL_OVERLAY)
         )
+
