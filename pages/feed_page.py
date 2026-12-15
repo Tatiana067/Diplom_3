@@ -8,7 +8,8 @@ from url import FEED_URL
 class FeedPage(BasePage):
     @allure.step('Открыть страницу Лента заказов')
     def open_feed_page(self):
-        self._driver.get(FEED_URL)
+        self._open_url(FEED_URL)
+
 
     @allure.step('Проверить отображение заголовка Лента заказов')
     def is_feed_title_displayed(self):

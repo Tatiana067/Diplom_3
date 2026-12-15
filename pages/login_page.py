@@ -9,7 +9,7 @@ from url import LOGIN_URL
 class LoginPage(BasePage):
     @allure.step('Открыть страницу входа')
     def open_login_page(self):
-        self._driver.get(LOGIN_URL)
+        self._open_url(LOGIN_URL)
 
     @allure.step('Авторизоваться в системе')
     def login(self, email, password):

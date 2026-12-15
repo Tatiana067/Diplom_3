@@ -1,8 +1,6 @@
 import allure
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 from locators.main_page_locators import MainPageLocators
-from pages.base_page import BasePage, TIMEOUT
+from pages.base_page import BasePage
 
 
 class MainPage(BasePage):
@@ -20,17 +18,12 @@ class MainPage(BasePage):
 
     @allure.step('Закрыть всплывающее окно крестиком')
     def close_modal(self):
-        close_btn = self._wait_visible(MainPageLocators.CLOSE_MODAL_BUTTON)
-        self._driver.execute_script("arguments[0].click();", close_btn)
-        WebDriverWait(self._driver, TIMEOUT).until(
-            EC.invisibility_of_element_located(MainPageLocators.MODAL_OVERLAY)
-        )
+        self._js_click(MainPageLocators.CLOSE_MODAL_BUTTON)
+        self._wait_invisible(MainPageLocators.MODAL_OVERLAY)
 
     @allure.step('Проверить, что окно с деталями ингредиента закрылось')
     def is_ingredient_modal_closed(self):
-        return WebDriverWait(self._driver, TIMEOUT).until(
-            EC.invisibility_of_element_located(MainPageLocators.INGREDIENT_DETAILS_MODAL)
-        )
+        return self._wait_invisible(MainPageLocators.INGREDIENT_DETAILS_MODAL)
 
     @allure.step('Перетащить ингредиент в конструктор')
     def add_ingredient_to_order(self):
@@ -46,16 +39,5 @@ class MainPage(BasePage):
 
     @allure.step('Получить номер оформленного заказа из окна')
     def get_created_order_number(self):
-        WebDriverWait(self._driver, TIMEOUT).until(
-            lambda driver: self._get_text(MainPageLocators.ORDER_MODAL_NUMBER) != '9999'
-        )
+        self._wait_until(lambda driver: self._get_text(MainPageLocators.ORDER_MODAL_NUMBER) != '9999')
         return self._get_text(MainPageLocators.ORDER_MODAL_NUMBER)
-
-    @allure.step('Закрыть всплывающее окно крестиком')
-    def close_modal(self):
-        close_button = self._wait_visible(MainPageLocators.CLOSE_MODAL_BUTTON)
-        self._driver.execute_script("arguments[0].click();", close_button)
-        WebDriverWait(self._driver, TIMEOUT).until(
-            EC.invisibility_of_element_located(MainPageLocators.MODAL_OVERLAY)
-        )
-
